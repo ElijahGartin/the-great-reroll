@@ -57,7 +57,7 @@ gitleaks git --redact --exit-code 1 .
             steps {
                 sh 'bash ci/trusted-main.sh'
                 withCredentials([usernamePassword(
-                    credentialsId: 'zot-ci-push',
+                    credentialsId: 'zot-ci-war-table',
                     usernameVariable: 'ZOT_USER',
                     passwordVariable: 'ZOT_PASS',
                 )]) {

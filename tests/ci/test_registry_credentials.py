@@ -14,6 +14,12 @@ spec.loader.exec_module(delivery)
 
 
 class RegistryCredentialTests(unittest.TestCase):
+    def test_missing_credentials_identifies_dedicated_jenkins_binding(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, 'credential zot-ci-war-table') as raised:
+                delivery.resolve_zot_credentials('registry.example')
+        self.assertNotIn('zot-ci-push', str(raised.exception))
+
     def resolve(self, host, auths, env=None):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / 'config.json').write_text(json.dumps({'auths': auths}))
