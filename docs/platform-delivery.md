@@ -28,14 +28,12 @@ The platform agent supplies:
   for app-scoped signing. The password goes only into the cosign subprocess environment.
 - Egress to public pinned tool downloads, vulnerability databases, source control,
   registry, and the two builders. Registry **push** uses the Jenkins
-  `zot-ci-push` credential (`ZOT_USER` / `ZOT_PASS`). The Jenkinsfile requires
-  this binding. When the release script is invoked independently, it can also
+  `zot-ci-war-table` credential (`ZOT_USER` / `ZOT_PASS`). The Jenkinsfile
+  requires this binding in the publishing job's folder. Provision it separately
+  with access limited to War Table before publishing.
+  When the release script is invoked independently, it can also
   read credentials from the builder pod's optional `DOCKER_CONFIG` mount (`DOCKER_CONFIG=/var/zot-docker-config`,
-  secret key `.dockerconfigjson` at `config.json`). The Jenkins credential ID
-  is a binding name; provision it with the War Table scoped publisher identity
-  under [platform-state#388](https://github.com/ThunderRockTech/platform-state/issues/388).
-  The earlier shared-identity proposal (#415) was closed without merging.
-  Confirm credential delivery before publishing. `ci/release.py`
+  secret key `.dockerconfigjson` at `config.json`). `ci/release.py`
   builds a private temp `DOCKER_CONFIG` from the same resolved credentials for
   Buildx create/build, remote Trivy/Syft scans, and cosign sign/attest/verify.
   Buildx forwards client credentials to the remote builder over its session; a

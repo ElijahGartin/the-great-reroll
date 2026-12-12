@@ -60,7 +60,7 @@ def resolve_zot_credentials(host):
     if not docker_config:
         raise ValueError(
             'Zot registry credentials required for authenticated push: set ZOT_USER and ZOT_PASS '
-            '(Jenkins usernamePassword credential zot-ci-push) or mount registry auths at '
+            '(Jenkins usernamePassword credential zot-ci-war-table) or mount registry auths at '
             'DOCKER_CONFIG/config.json for ' + host)
     config_path = Path(docker_config) / 'config.json'
     if not config_path.is_file():
